@@ -1,0 +1,30 @@
+﻿using System;
+using System.Runtime.InteropServices;
+
+namespace MartinGC94.AudioConfig.COM.Interfaces
+{
+    [ComImport()]
+    [Guid("5CDF2C82-841E-4546-9722-0CF74078229A")]
+    [InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+    internal interface IAudioEndpointVolume
+    {
+        void RegisterControlChangeNotify(IAudioEndpointVolumeCallback pNotify);
+        void UnregisterControlChangeNotify(IAudioEndpointVolumeCallback pNotify);
+        void GetChannelCount(out uint pnChannelCount);
+        void SetMasterVolumeLevel(float fLevelDB, ref Guid pguidEventContext);
+        void SetMasterVolumeLevelScalar(float fLevel, ref Guid pguidEventContext);
+        void GetMasterVolumeLevel(out float pfLevelDB);
+        void GetMasterVolumeLevelScalar(out float pfLevel);
+        void SetChannelVolumeLevel(uint nChannel, float fLevelDB, ref Guid pguidEventContext);
+        void SetChannelVolumeLevelScalar(uint nChannel, float fLevel, ref Guid pguidEventContext);
+        void GetChannelVolumeLevel(uint nChannel, out float pfLevelDB);
+        void GetChannelVolumeLevelScalar(uint nChannel, out float pfLevel);
+        void SetMute(bool bMute, ref Guid pguidEventContext);
+        void GetMute(out bool pbMute);
+        void GetVolumeStepInfo(out uint pnStep, out uint pnStepCount);
+        void VolumeStepUp(ref Guid pguidEventContext);
+        void VolumeStepDown(ref Guid pguidEventContext);
+        void QueryHardwareSupport(out uint pdwHardwareSupportMask);
+        void GetVolumeRange(out float pflVolumeMindB, out float pflVolumeMaxdB, out float pflVolumeIncrementdB);
+    }
+}
